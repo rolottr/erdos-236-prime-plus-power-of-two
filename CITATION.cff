@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Lean 4 Partial Theorems and Kernel-Verified Record Witness for Erdős Problem #236 (p + 2^k)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-236-prime-plus-power-of-two"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 formalization of partial theorems on Erdős Problem #236 (representations n = p + 2^k
+  with p prime and k >= 0): even-parity closure f(2m) <= 2, average order sum_{n<=N} f(n) <= 15N
+  and natural density-1 o(log n) closure, Erdős (1950) mod-24 covering progression with f(n) = 0,
+  six modular sieve upper bounds (down to floor(L/6) + 4), and a pure-kernel Pratt/Lucas
+  certificate proving f(397765703540370165) = 26, paired with Python and C checks. The
+  unrestricted conjecture f(n) = o(log n) remains open.
+keywords:
+  - Erdős problems
+  - "Erdős #236"
+  - Lean 4
+  - prime plus power of two
+  - covering congruences
+  - Pratt certificates
