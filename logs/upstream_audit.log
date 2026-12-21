@@ -1,0 +1,26 @@
+PASS self-test the passing list of audit lines                      accepted
+PASS self-test no audit lines                                       rejected: expected exactly one line ('KIND', 'Erdos236.f'), got 0
+PASS self-test a definition that does not compare equal             rejected: expected exactly one line ('DEFEQ OK', 'Erdos236.f', 'Erdos236.f'), got 0
+PASS self-test a control that compares equal                        rejected: expected exactly one line ('CONTROL OK', 'Erdos236.f', 'Erdos236.UpstreamCheck.controlMisr
+PASS self-test the statement declared in another module             rejected: Erdos236.erdos_236 is declared in FormalConjectures.ErdosProblems.«236».other
+PASS self-test a shadowed constant                                  rejected: List.range, used by Erdos236.f, is not the same declaration upstream and in the library
+PASS self-test a duplicated line                                    rejected: expected exactly one line ('DEFEQ OK', 'Erdos236.f', 'Erdos236.f'), got 2
+PASS self-test a misreading offered as the library definition       rejected: audit exit 1, DEFEQ FAIL Erdos236.f Erdos236.UpstreamCheck.controlMisreadF
+PASS self-test a misreading offered as the library statement        rejected: audit exit 1, DEFEQ FAIL Erdos236.erdos_236 Erdos236.UpstreamCheck.controlMisreadSta
+PASS self-test a mis-mapped local name for the statement            rejected: audit exit 1, DEFEQ FAIL Erdos236.erdos_236 Erdos236.f
+PASS self-test a non-definition offered as the library definition   rejected: audit exit 1, FAIL Erdos236.f is not an upstream definition or Erdos236.UpstreamPinn
+PASS self-test an equal pair offered as a control                   rejected: audit exit 1, CONTROL FAIL Erdos236.f Erdos236.f
+UPSTREAM AUDIT SELF-TEST: PASS
+PASS upstream kind Erdos236.f def
+PASS upstream module Erdos236.f FormalConjectures.ErdosProblems.«236»
+PASS upstream type ok Erdos236.f Erdos236.f
+PASS upstream defeq ok Erdos236.f Erdos236.f
+PASS upstream shadow ok Erdos236.f 1814
+PASS upstream kind Erdos236.erdos_236 theorem
+PASS upstream module Erdos236.erdos_236 FormalConjectures.ErdosProblems.«236»
+PASS upstream defeq ok Erdos236.erdos_236 Erdos236.UpstreamCheck.upstreamStatement
+PASS upstream shadow ok Erdos236.erdos_236 15905
+PASS upstream control ok Erdos236.f Erdos236.UpstreamCheck.controlMisreadF not defeq
+PASS upstream control ok Erdos236.erdos_236 Erdos236.UpstreamCheck.controlMisreadStatement not defeq
+note upstream Filter.Tendsto.eq_1, used by Erdos236.erdos_236: the same declaration, attributed to Mathlib.Order.Filter.Bases.Basic upstream and to Mathlib.Order.Filter.Tendsto in the library
+UPSTREAM AUDIT: PASS

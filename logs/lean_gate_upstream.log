@@ -1,0 +1,22 @@
+PASS source scan: nothing is flagged in this run
+PASS source scan (heuristic pre-filter; 9 files, local imports included)
+PASS lake build Erdos236.UpstreamCheck
+PASS pinned packages (lake-manifest.json)
+PASS kernel replay (leanchecker) Erdos236.AverageOrder Erdos236.Basic Erdos236.Covering Erdos236.Main Erdos236.ModularSieve Erdos236.PrattCore Erdos236.PrattRecord Erdos236.UpstreamCheck Erdos236.Witnesses
+PASS axioms Erdos236.UpstreamCheck.upstreamStatementOnEvens_of_upstreamStatement: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos236.UpstreamCheck.upstreamStatementOnEvens_holds: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos236.UpstreamCheck.f_recordN_eq: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos236.UpstreamCheck.f_even_le_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos236.UpstreamCheck.sum_f_le_fifteen_mul: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos236.UpstreamCheck.erdos_1950_odd_ap_zero: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+INFO statement fidelity: not kernel-checked (no --bridge)
+RESULT: PASS
+PASS source scan: the only flagged construct (1) is the quoted numeric upstream module name on the import line
+PASS source scan (heuristic pre-filter; 1 files, local imports included)
+    flagged, accepted: Erdos236/UpstreamPinned.lean:7: «quoted» name (the scan cannot read these reliably)
+    accepted by a person: quoted numeric component of a pinned upstream module name, on an import line (checked by scripts/gate_upstream.py)
+PASS lake build Erdos236.UpstreamPinned
+PASS pinned packages (lake-manifest.json)
+PASS kernel replay (leanchecker) Erdos236.UpstreamPinned
+INFO statement fidelity: not kernel-checked (no --bridge)
+RESULT: PASS (flagged items accepted: quoted numeric component of a pinned upstream module name, on an import line (checked by scripts/gate_upstream.py))

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-python3 scripts/lean_gate.py \
+python3 -O scripts/lean_gate.py \
   --root . \
   --module Erdos236.Main \
   --module Erdos236.Witnesses \
@@ -60,6 +60,35 @@ python3 scripts/lean_gate.py \
   --theorem Erdos236.Witnesses.witness_modular_sieve_hypotheses \
   --theorem Erdos236.Witnesses.witness_density_one_set \
   --theorem Erdos236.Witnesses.witness_record_beats_epad
+
+# Pinned upstream statement (google-deepmind/formal-conjectures at the commit in lakefile.toml).
+# Upstream's `Erdos236.f` and this library's `Erdos236.f` share a name, so the link is checked in two
+# steps: `Erdos236/UpstreamCheck.lean` states it with the library's `f` and is gated like the other
+# modules (`Erdos236/UpstreamPinned.lean` only imports the upstream file); then the out-of-band audit
+# compares the two definitions and the two statements in the kernel. The gate wrapper accepts exactly
+# one flagged construct, the quoted numeric component of the upstream module name on the import line.
+# The two modules are gated separately: the gate loads all its modules into one environment, and
+# the library's and upstream's `Erdos236.f` cannot meet in one.
+python3 -O scripts/gate_upstream.py -- \
+  --root . \
+  --module Erdos236.UpstreamCheck \
+  --theorem Erdos236.UpstreamCheck.upstreamStatementOnEvens_of_upstreamStatement \
+  --theorem Erdos236.UpstreamCheck.upstreamStatementOnEvens_holds \
+  --theorem Erdos236.UpstreamCheck.f_recordN_eq \
+  --theorem Erdos236.UpstreamCheck.f_even_le_two \
+  --theorem Erdos236.UpstreamCheck.sum_f_le_fifteen_mul \
+  --theorem Erdos236.UpstreamCheck.erdos_1950_odd_ap_zero
+
+python3 -O scripts/gate_upstream.py -- \
+  --root . \
+  --module Erdos236.UpstreamPinned
+
+python3 -O scripts/upstream_audit.py --self-test
+python3 -O scripts/upstream_audit.py
+
+# Planted failures and their corrected twins for the upstream link (must reject, must compile).
+python3 -O scripts/bridge_check.py --self-test
+python3 -O scripts/bridge_check.py
 
 python3 -O checks/236_check.py --self-test
 python3 -O checks/236_check.py
