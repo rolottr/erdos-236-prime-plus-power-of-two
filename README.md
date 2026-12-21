@@ -2,7 +2,7 @@
 
 **Status:** Partial results only — the full Erdős Problem #236 conjecture (`f(n) = o(log n)` as `n → ∞` over all `n : ℕ`) remains **open**.
 
-> **Update (2026-12-21).** A kernel-checked link to the pinned upstream statement was added and is gated by `verify.sh`: the library's `f` and the library's statement of the problem are compared with the pinned file `FormalConjectures/ErdosProblems/236.lean` (formal-conjectures at commit `2b2948b71928c7ed08fd6f32622d83f8379fc77b`) in the Lean kernel. See "Kernel-Checked Link to the Pinned Upstream Statement". `f(n) = o(log n)` is still open. The bridge is `preliminary`: it has not been independently reviewed.
+> **Update (2026-12-21).** A kernel-checked link to the pinned upstream statement was added and is gated by `verify.sh`: the library's `f` and the library's statement of the problem are compared with the pinned file `FormalConjectures/ErdosProblems/236.lean` (formal-conjectures at commit `2b2948b71928c7ed08fd6f32622d83f8379fc77b`) in the Lean kernel. See "Kernel-Checked Link to the Pinned Upstream Statement". `f(n) = o(log n)` is still open. The bridge was independently reviewed before publication, by a blind statement check and an independent blind audit (see "AI involvement"): an AI review of a partial transfer of the statement, not human peer review and not a solution.
 
 This repository formalizes unconditional partial results and a pure-kernel Pratt/Lucas record certificate for **Erdős Problem #236** (`Erdos236.f n`, the number of representations `n = p + 2^k` with `p` prime and `k ≥ 0`), matching the definition in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/236.lean) (PR #450):
 
@@ -51,24 +51,34 @@ All 54 public theorems and lemmas pass Lean 4 (`v4.34.1`, Mathlib `v4.34.1`) wit
 7. **Kernel-checked link to the pinned upstream statement (`Erdos236.UpstreamCheck`, `Erdos236.UpstreamPinned`, `scripts/upstream_audit.py`):** see the section below.
 
 
-## What Remains Open
+## What Is Not Claimed
 
-The unrestricted conjecture **`f(n) = o(log n)` as `n → ∞`** remains open — equivalently, for every `ε > 0`, there exists `N` such that every integer `n ≥ N` satisfies `f(n) ≤ ε log n`.
+- The unrestricted conjecture **`f(n) = o(log n)` as `n → ∞`** is not proved or refuted here; it remains open — equivalently, for every `ε > 0`, there exists `N` such that every integer `n ≥ N` satisfies `f(n) ≤ ε log n`. What is proved (the even bound, the average bound, the density-1 results and the zero progression) leaves open a set of odd integers of density zero on which `f(n)` is not known to be `o(log n)`.
+- The kernel-checked link covers the definitions of `f` and of the statement, and an extract of the statement (its restriction to even arguments, the record count, the bounds). It does not prove `upstreamStatement` itself, and the gate's `--bridge` check does not apply.
+- The record count `f(397,765,703,540,370,165) = 26` is not a claim of a global maximum of `f`.
+- The independent review described under "AI involvement" is an AI review of a partial transfer of the statement: it is not human peer review, and it is not a solution of Erdős Problem #236.
 
 ## Prior Work & References
+
+Checked on 2026-12-21: the problem page and the trackers below, the pinned upstream file and its pull requests, the two Lean collections listed last, arXiv, Zenodo, OEIS and the Palomar registry. The problem is listed as open wherever a status is given, and no arXiv paper, Zenodo record or registry entry on it was found.
 
 - N. P. Romanoff (1934), *Über einige Sätze der additiven Zahlentheorie*, Math. Ann. 109, 668–678.
 - P. Erdős (1950), *On integers of the form `2^k + p` and some related problems*, Summa Brasil. Math. 2, 113–123.
 - R. Crocker (1971), *On the sum of a prime and of two powers of two*, Pacific J. Math. 36, 103–107.
-- [Erdős Problems #236](https://erdosproblems.com/236), [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/236.lean), and related sequences [OEIS A039669](https://oeis.org/A039669) and [OEIS A109925](https://oeis.org/A109925).
+- [Erdős Problems #236](https://erdosproblems.com/236): open in the [`teorth/erdosproblems`](https://github.com/teorth/erdosproblems) database and on [`erdosproblemaday.com`](https://erdosproblemaday.com/problem/236); [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/236.lean) (statement added by [PR #450](https://github.com/google-deepmind/formal-conjectures/pull/450), merged 2025-08-13); related sequences [OEIS A039669](https://oeis.org/A039669) and [OEIS A109925](https://oeis.org/A109925).
 - [`erdosproblemaday.com/report/236`](https://erdosproblemaday.com/report/236) (2026-07-26): exhaustive computation establishing `max_{n ≤ 10^9} f(n) = 19`.
+- **Concurrent Lean work on the same statement** (read on 2026-12-21; neither is used here):
+  - **conjectures.io**: one contribution for `Erdos236.erdos_236` ([index](https://github.com/conjectures-io/conjectures-contribution/blob/5776e5243a4805741ecf07cd24d1a9d158c3aa6d/contributions/erdos-236/index.md), added 2026-09-01), *Finite-cover API, even-input little-o, and an odd zero progression for Erdős 236* ([Lean source](https://github.com/conjectures-io/conjectures-contribution/blob/5776e5243a4805741ecf07cd24d1a9d158c3aa6d/contributions/erdos-236/2a366f4052a2d4025c68cc2b8ab17c71f4813f32df74d7a6c1bc249a6ae1dca4/script.lean), [source notes](https://github.com/conjectures-io/conjectures-contribution/blob/5776e5243a4805741ecf07cd24d1a9d158c3aa6d/contributions/erdos-236/2a366f4052a2d4025c68cc2b8ab17c71f4813f32df74d7a6c1bc249a6ae1dca4/sources.md)). It proves `f n ≤ 2` for every even `n`, with the little-`o` statement along the even inputs: the same bound as `f_even_le_two` and `erdos_236_even` here. It also proves `f (509203 + (2^24 − 1) · t) = 0` for every `t`, a zero progression built on the same six covering primes `{3, 5, 7, 13, 17, 241}` as the Erdős progression here (`f (7629217 + 11184810 · t) = 0`), with another modulus and residue, and it states a reusable finite-cover bound. The average-order, density-1, modular-sieve and record results of this repository have no counterpart in it.
+  - **Left-to-Solve**: the [problem page](https://wiki.lefttosolve.com/api/problem/Erdos236.erdos_236) lists four Lean reductions of `Erdos236.erdos_236` in [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (routes R1, R2, R3 and R5; for example [`R1`](https://github.com/lefttosolve2/open-math-agents/blob/dea2736a9d0db0c78c0012b7200f3ed937254fbd/reductions/Erdos236.erdos_236.R1.lean)), and the problem as open. Each reduction derives the statement from two hypotheses; the bridging hypothesis is proved and the other is open: in R1 and R2 it is the pointwise bound itself in another form (`K · f(n) ≤ ⌊log₂ n⌋` for all large `n`, for every `K ≥ 1`), in R3 and R5 the complementary case, that of the integers `n` that are not a power of `2` modulo every one of certain small moduli. The declarations listed are reductions and lemmas for them; no unconditional bound on `f` is proved there.
 
-## Reproducible Verification
+## How to verify
 
 ```bash
 lake exe cache get
 bash verify.sh
 ```
+
+On a fresh clone, `lake exe cache get` fetches the compiled Mathlib, and `verify.sh` then also compiles the pinned `formal_conjectures` package. [GitHub Actions](https://github.com/rolottr/erdos-236-prime-plus-power-of-two/actions/workflows/verify.yml) runs these two steps, after installing elan, on every push to `main`, on a clean runner without any restored build; the run for commit `063809e7` took 9 m 55 s ([run 50872158416](https://github.com/rolottr/erdos-236-prime-plus-power-of-two/actions/runs/50872158416)).
 
 `verify.sh` runs:
 1. `scripts/lean_gate.py` auditing all 54 public theorems and lemmas in `Erdos236.Main` and `Erdos236.Witnesses` (with `leanchecker` replay and axiom audit), then the same gate for `Erdos236.UpstreamCheck` and for `Erdos236.UpstreamPinned`, through `scripts/gate_upstream.py` (which first runs the source scan with nothing accepted and checks that the only flagged construct is the quoted numeric component of the upstream module name on its import line), then `scripts/upstream_audit.py --self-test` and `scripts/upstream_audit.py` (the kernel comparison with the pinned upstream file), then `scripts/bridge_check.py --self-test` and `scripts/bridge_check.py` (planted failures and their corrected twins).
@@ -95,6 +105,17 @@ bash verify.sh
 Not proved: `upstreamStatement` itself. The gate's `--bridge` check compares a bridge theorem's type with the full upstream statement (or its negation) and therefore does not apply; `verify.sh` prints `statement fidelity: not kernel-checked (no --bridge)` for that reason. The gate still builds both modules, replays them with `leanchecker`, checks the pins of the upstream package, and audits the axioms of the six bridge theorems (at most `propext`, `Classical.choice`, `Quot.sound`); the two modules are gated in separate runs because they cannot share an environment.
 
 Controls (`checks/bridge/`, run by `scripts/bridge_check.py`): `Negative.lean` holds five planted claims with plausible proofs that the kernel must reject (the even case presented as the full statement; big `O` presented as little `o`; the record count stated as `25`; the even bound stated as `1`; the shifted exponent range identified with `f`). A block that fails for another reason (an unknown name, a syntax error) is rejected by the harness, and the controls are compiled with auto-bound implicit variables switched off. `Positive.lean` holds the corrected twins and asserts the binder counts of the six bridge theorems. `--self-test` plants five harness failures and requires each to be rejected.
+
+## AI involvement
+
+The reviews named here were performed by AI models. None of them is a human peer review, and none is a solution of Erdős Problem #236.
+
+- **Bridge (2026-12-21).** `Erdos236/UpstreamCheck.lean`, `Erdos236/UpstreamPinned.lean`, the audit and the controls were drafted with GLM-5.4 (Z.ai) under the owner's direction. The commit was staged, tested cold in CI and pushed by a GLM-5.4 worker under the owner's direction.
+- **Independent review of the bridge, before publication.**
+  - *Blind statement check.* A fresh reader (Gemini, Google DeepMind) received only the anonymized statements of the bridge, without the repository, the proofs, the mapping or any review, translated them back into mathematics, and only afterwards compared them with the pinned upstream files. Its verdict for this repository: a faithful partial bridge with its misreadings kept apart as controls, no statement to fix, and no solution of the problem.
+  - *Independent blind audit.* A second reviewer (Gemini), in an isolated workspace and without running Lean, audited the frozen candidate's source and its raw verification logs: the proofs, the comparison with the pinned upstream definitions, the planted-failure controls and the axioms passed. The audit's one release condition, a cold CI run of the new dependency on a clean runner, was met before the push to `main` and again on `main` ([run 50872158416](https://github.com/rolottr/erdos-236-prime-plus-power-of-two/actions/runs/50872158416)).
+- **Original release (`v0.1.0`, 2026-12-20).** The library, the checks and the search program were published as the first commit; the tools or models used to draft them are not recorded in this repository.
+- **Evidence.** The statement-check report, the audit report, the cold CI logs and the push receipts are kept in the maintainers' private evidence record (reference `6f2a8bdb`) and are available on request.
 
 ## License
 
